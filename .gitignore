@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Загруженные файлы
+static/avatars/*
+static/posts/*
+!static/avatars/.gitkeep
+!static/posts/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Переменные окружения
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Alembic
+alembic/versions/*.pyc
+
+# Логи
+*.log

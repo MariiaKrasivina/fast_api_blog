@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Blog Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <header class="hero">
+      <h1>Social API Demo</h1>
+      <p>Простой визуальный клиент для твоего FastAPI backend</p>
+      <div class="hero-actions">
+        <button id="btn-load-posts" class="btn btn-primary">Обновить ленту</button>
+        <button id="btn-profile" class="btn">Мой профиль</button>
+        <button id="btn-logout" class="btn btn-danger">Выйти</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Регистрация</h2>
+        <form id="register-form" class="stack">
+          <input name="username" placeholder="username" required minlength="3" />
+          <input name="email" type="email" placeholder="email" required />
+          <input name="password" type="password" placeholder="password" required minlength="6" />
+          <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Вход</h2>
+        <form id="login-form" class="stack">
+          <input name="username" placeholder="username" required />
+          <input name="password" type="password" placeholder="password" required />
+          <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+        <p class="token-line">Токен: <span id="token-state">нет</span></p>
+      </section>
+
+      <section class="card card-wide">
+        <h2>Создать пост</h2>
+        <form id="post-form" class="stack">
+          <input name="title" placeholder="Заголовок" required maxlength="200" />
+          <textarea name="content" placeholder="О чем пост?" rows="4" required></textarea>
+          <input name="image" type="file" accept="image/*" />
+          <button class="btn btn-primary" type="submit">Опубликовать</button>
+        </form>
+      </section>
+
+      <section class="card card-wide">
+        <h2>Профиль</h2>
+        <form id="profile-form" class="stack">
+          <textarea
+            id="profile-bio"
+            name="bio"
+            placeholder="Расскажи о себе"
+            rows="3"
+            maxlength="500"
+          ></textarea>
+          <input id="profile-avatar-file" name="avatar" type="file" accept="image/*" />
+          <button class="btn btn-primary" type="submit">Сохранить профиль</button>
+        </form>
+        <p id="profile-meta" class="token-line">Не загружено</p>
+        <img id="profile-avatar-preview" class="avatar-preview hidden" alt="avatar" />
+      </section>
+
+      <section class="card card-wide">
+        <div class="row">
+          <h2>Лента</h2>
+          <form id="search-form" class="search-line">
+            <input id="search-input" placeholder="поиск по постам" />
+            <button class="btn" type="submit">Найти</button>
+          </form>
+        </div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </main>
+
+    <aside id="toast" class="toast hidden"></aside>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
